@@ -1,0 +1,6 @@
+{
+  "name": "PokéAbility Randomizer",
+  "description": "A modern PWA for randomizing Pokemon abilities from Gen 1 to Gen 9. Features clean UI and detailed ability descriptions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

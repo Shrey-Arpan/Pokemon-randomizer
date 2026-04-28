@@ -1,0 +1,17 @@
+{
+  "name": "PokéAbility Randomizer",
+  "short_name": "PokeAbility",
+  "description": "Randomize Pokemon abilities for challenge runs.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ef4444",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
