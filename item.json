@@ -1,0 +1,405 @@
+{
+  attributes: [
+    {
+      name: 'countable',
+      url: 'https://pokeapi.co/api/v2/item-attribute/1/'
+    },
+    {
+      name: 'consumable',
+      url: 'https://pokeapi.co/api/v2/item-attribute/2/'
+    },
+    {
+      name: 'usable-in-battle',
+      url: 'https://pokeapi.co/api/v2/item-attribute/4/'
+    },
+    {
+      name: 'holdable',
+      url: 'https://pokeapi.co/api/v2/item-attribute/5/'
+    }
+  ],
+  baby_trigger_for: null,
+  category: {
+    name: 'standard-balls',
+    url: 'https://pokeapi.co/api/v2/item-category/34/'
+  },
+  cost: 0,
+  effect_entries: [
+    {
+      effect: 'Utilisé au combat\n' +
+        ':   Capture un Pokémon sauvage sans échouer.\n' +
+        '\n' +
+        '    Si utilisé pendant un combat de dresseurs, rien ne se passe et la ball est perdue.',
+      language: [Object],
+      short_effect: 'Capture un Pokémon sauvage à chaque fois.'
+    },
+    {
+      effect: 'Used in battle\n' +
+        ':   Catches a wild Pokémon without fail.\n' +
+        '\n' +
+        '    If used in a trainer battle, nothing happens and the ball is lost.',
+      language: [Object],
+      short_effect: 'Catches a wild Pokémon every time.'
+    }
+  ],
+  flavor_text_entries: [
+    {
+      language: [Object],
+      text: 'The best BALL that\ncatches a POKéMON\nwithout fail.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'The best BALL that\ncatches a POKéMON\nwithout fail.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'The best BALL with the ultimate\n' +
+        'performance. It will catch any wild\n' +
+        'POKéMON without fail.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'The best Ball with the ultimate level of\n' +
+        'performance. It will catch any wild\n' +
+        'Pokémon without fail.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'The best Ball with the ultimate level of\n' +
+        'performance. It will catch any wild\n' +
+        'Pokémon without fail.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'The best Ball with the ultimate level of\n' +
+        'performance. It will catch any wild\n' +
+        'Pokémon without fail.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'Assurément la Ball la plus performante.\n' +
+        'Elle permet de capturer à coup sûr un\n' +
+        'Pokémon sauvage.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'The best Ball with the ultimate level of\n' +
+        'performance. It will catch any wild\n' +
+        'Pokémon without fail.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'The best Ball with the ultimate level of\n' +
+        'performance. It will catch any wild\n' +
+        'Pokémon without fail.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'やせいの　ポケモンを　かならず\nつかまえることが　できる\nさいこう　せいのうの　ボール。',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: '야생 포켓몬을 반드시\n잡을 수 있는\n최고 성능의 볼.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'Assurément la Ball la plus performante.\n' +
+        'Elle permet de capturer à coup sûr un Pokémon\n' +
+        'sauvage.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'Der beste Ball! Damit fängst du garantiert jedes\nwilde Pokémon.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'La Poké Ball definitiva. Atrapa cualquier Pokémon\n' +
+        'salvaje y no falla nunca.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'La Poké Ball dalle prestazioni migliori:\n' +
+        'cattura qualsiasi Pokémon selvatico senza\n' +
+        'mai fallire.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'The best Poké Ball with the ultimate\n' +
+        'level of performance. With it, you will\n' +
+        'catch any wild Pokémon without fail.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: '野生の　ポケモンを　必ず\n捕まえることが　できる\n最高　性能の　ボール。',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'やせいの　ポケモンを　かならず\nつかまえることが　できる\nさいこう　せいのうの　ボール。',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: '야생 포켓몬을 반드시\n잡을 수 있는\n최고 성능의 볼.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: '性能最好的球。\n必定能捉到野生寶可夢。',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'Assurément la Ball la plus performante.\n' +
+        'Elle permet de capturer à coup sûr un Pokémon\n' +
+        'sauvage.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'Der beste Ball! Damit fängst du garantiert jedes\nwilde Pokémon.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'La Poké Ball definitiva. Atrapa cualquier Pokémon\n' +
+        'salvaje y no falla nunca.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'La Poké Ball dalle prestazioni migliori: cattura\n' +
+        'qualsiasi Pokémon selvatico senza mai fallire.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'The best Poké Ball with the ultimate level of\n' +
+        'performance. With it, you will catch any wild\n' +
+        'Pokémon without fail.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: '野生の　ポケモンを　必ず\n捕まえることが　できる\n最高　性能の　ボール。',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: '必定能捉到野生宝可梦的，\n性能最好的球。',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'やせいの　ポケモンを　かならず\nつかまえることが　できる\nさいこう　せいのうの　ボール。',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: '야생 포켓몬을 반드시\n잡을 수 있는\n최고 성능의 볼.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: '性能最好的球。\n必定能捉到野生寶可夢。',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'Assurément la Ball la plus performante.\n' +
+        'Elle permet de capturer à coup sûr un Pokémon\n' +
+        'sauvage.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'Der beste Ball! Damit fängst du garantiert jedes\nwilde Pokémon.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'La Poké Ball definitiva. Atrapa cualquier Pokémon\n' +
+        'salvaje y no falla nunca.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'La Poké Ball dalle prestazioni migliori: cattura\n' +
+        'qualsiasi Pokémon selvatico senza mai fallire.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'The best Poké Ball with the ultimate level of\n' +
+        'performance. With it, you will catch any wild\n' +
+        'Pokémon without fail.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: '野生の　ポケモンを　必ず\n捕まえることが　できる\n最高　性能の　ボール。',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: '必定能捉到野生宝可梦的，\n性能最好的球。',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'やせいの　ポケモンを　かならず\nつかまえることが　できる\nさいこう　せいのうの　ボール。',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: '야생 포켓몬을 반드시\n잡을 수 있는\n최고 성능의 볼.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: '性能最好的球。\n必定能捉到野生寶可夢。',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'Assurément la Ball la plus performante.\n' +
+        'Elle permet de capturer à coup sûr un Pokémon\n' +
+        'sauvage.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'Der beste Ball! Damit fängst du garantiert jedes\nwilde Pokémon.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'La Poké Ball definitiva. Atrapa cualquier Pokémon\n' +
+        'salvaje y no falla nunca.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'La Poké Ball dalle prestazioni migliori: cattura\n' +
+        'qualsiasi Pokémon selvatico senza mai fallire.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'The best Poké Ball with the ultimate level of\n' +
+        'performance. With it, you will catch any wild\n' +
+        'Pokémon without fail.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: '野生の　ポケモンを　必ず\n捕まえることが　できる\n最高　性能の　ボール。',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: '必定能捉到野生宝可梦的，\n性能最好的球。',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'やせいの　ポケモンを　かならず\nつかまえることが　できる\nさいこう　せいのうの　ボール。',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: '야생 포켓몬을 반드시\n잡을 수 있는\n최고 성능의 볼.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: '性能最好的球。\n必定能捉到野生寶可夢。',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'Assurément la Poké Ball la plus performante.\n' +
+        'Elle permet de capturer à coup sûr un Pokémon\n' +
+        'sauvage.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'Der beste Ball! Damit fängst du garantiert jedes\nwilde Pokémon.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'La Poké Ball definitiva. Atrapa cualquier Pokémon\n' +
+        'salvaje y no falla nunca.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'La Poké Ball dalle prestazioni migliori: cattura\n' +
+        'qualsiasi Pokémon selvatico senza mai fallire.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: 'The best Poké Ball with the ultimate level of\n' +
+        'performance. With it, you will catch any wild\n' +
+        'Pokémon without fail.',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: '野生の　ポケモンを　必ず\n捕まえることが　できる\n最高　性能の　ボール。',
+      version_group: [Object]
+    },
+    {
+      language: [Object],
+      text: '必定能捉到野生宝可梦的，\n性能最好的球。',
+      version_group: [Object]
+    }
+  ],
+  fling_effect: null,
+  fling_power: null,
+  game_indices: [
+    { game_index: 1, generation: [Object] },
+    { game_index: 1, generation: [Object] },
+    { game_index: 1, generation: [Object] },
+    { game_index: 1, generation: [Object] },
+    { game_index: 1, generation: [Object] },
+    { game_index: 1, generation: [Object] }
+  ],
+  held_by_pokemon: [],
+  id: 1,
+  machines: [],
+  name: 'master-ball',
+  names: [
+    { language: [Object], name: 'マスターボール' },
+    { language: [Object], name: '마스터볼' },
+    { language: [Object], name: '大師球' },
+    { language: [Object], name: 'Master Ball' },
+    { language: [Object], name: 'Meisterball' },
+    { language: [Object], name: 'Master Ball' },
+    { language: [Object], name: 'Master Ball' },
+    { language: [Object], name: 'Master Ball' },
+    { language: [Object], name: 'マスターボール' },
+    { language: [Object], name: '大师球' }
+  ],
+  sprites: {
+    default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/master-ball.png'
+  }
+}
