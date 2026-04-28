@@ -156,8 +156,6 @@ export default function App() {
         return pool;
       }
     } else {
-      // For items, we return the whole pool and filter by generation during the roll process
-      // because the API doesn't provide a direct items-by-generation mapping without fetching details.
       return allItems;
     }
   }, [filterMode, selectedGens, genRange, abilitiesByGen, allAbilities, allItems, activeTab]);
@@ -181,15 +179,7 @@ export default function App() {
       const shuffled = [...pool].sort(() => 0.5 - Math.random());
       const selectedDetails: any[] = [];
       let currentIndex = 0;
-      const batchSize = 15; // Fetching in batches for speed
-
-      const allowedGens = filterMode === 'individual' 
-        ? selectedGens 
-        : Array.from({ length: genRange.to - genRange.from + 1 }, (_, i) => genRange.from + i);
-
-      const romanToNum: Record<string, number> = {
-        'i': 1, 'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7, 'viii': 8, 'ix': 9
-      };
+      const batchSize = 15;
 
       while (selectedDetails.length < safeCount && currentIndex < shuffled.length) {
         const batch = shuffled.slice(currentIndex, currentIndex + batchSize);
@@ -210,17 +200,6 @@ export default function App() {
         for (const detail of results) {
           if (!detail) continue;
 
-          // Generation check for items
-          if (activeTab === 'items') {
-            const genName = detail.generation?.name;
-            const genSuffix = genName?.split('-').pop() || '';
-            const actualGenId = romanToNum[genSuffix] || 0;
-
-            if (actualGenId !== 0 && !allowedGens.includes(actualGenId)) {
-              continue;
-            }
-          }
-
           const enDescription = detail.effect_entries?.find((e: any) => e.language.name === 'en') ||
                                detail.flavor_text_entries?.find((e: any) => e.language.name === 'en');
           
@@ -238,14 +217,14 @@ export default function App() {
       }
 
       if (selectedDetails.length === 0) {
-        setError(`No ${activeTab} found for the selected generation filter.`);
+        setError(`No ${activeTab} found.`);
       }
     } catch (err) {
       setError(`Failed to randomize ${activeTab}. PokéAPI might be busy.`);
     } finally {
       setLoading(false);
     }
-  }, [getFilteredPool, count, activeTab, selectedGens, genRange, filterMode]);
+  }, [getFilteredPool, count, activeTab]);
 
   const handleRerollSingle = async (index: number) => {
     const pool = getFilteredPool();
@@ -256,14 +235,6 @@ export default function App() {
       const currentList = activeTab === 'abilities' ? randomizedAbilities : randomizedItems;
       const currentIds = new Set(currentList.map((a: any) => a.id));
       
-      const allowedGens = filterMode === 'individual' 
-        ? selectedGens 
-        : Array.from({ length: genRange.to - genRange.from + 1 }, (_, i) => genRange.from + i);
-
-      const romanToNum: Record<string, number> = {
-        'i': 1, 'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7, 'viii': 8, 'ix': 9
-      };
-
       let attempts = 0;
       const batchSize = 10;
 
@@ -284,14 +255,6 @@ export default function App() {
 
         for (const detail of results) {
           if (!detail) continue;
-
-          // Gen check
-          if (activeTab === 'items') {
-            const genName = detail.generation?.name;
-            const genSuffix = genName?.split('-').pop() || '';
-            const actualGenId = romanToNum[genSuffix] || 0;
-            if (actualGenId !== 0 && !allowedGens.includes(actualGenId)) continue;
-          }
 
           const enDescription = detail.effect_entries?.find((e: any) => e.language.name === 'en') ||
                                detail.flavor_text_entries?.find((e: any) => e.language.name === 'en');
@@ -390,13 +353,15 @@ export default function App() {
           
           <div className="flex items-center gap-4">
             <Badge variant="secondary" className="font-mono text-xs hidden md:flex">
-              {filterMode === 'range' 
-                ? `Gens ${genRange.from}-${genRange.to}`
-                : selectedGens.length === 9 
-                  ? "Gens 1-9" 
-                  : selectedGens.length === 1 
-                    ? `Gen ${selectedGens[0]}` 
-                    : `Filtered (${selectedGens.length})`}
+              {activeTab === 'abilities' 
+                ? (filterMode === 'range' 
+                  ? `Gens ${genRange.from}-${genRange.to}`
+                  : selectedGens.length === 9 
+                    ? "Gens 1-9" 
+                    : selectedGens.length === 1 
+                      ? `Gen ${selectedGens[0]}` 
+                      : `Filtered (${selectedGens.length})`)
+                : 'All Battle Items'}
             </Badge>
           </div>
         </div>
@@ -413,120 +378,124 @@ export default function App() {
               Roll for <span className="text-red-500">{activeTab === 'abilities' ? 'Abilities.' : 'Items.'}</span>
             </h2>
             <p className="text-gray-500 max-w-lg mx-auto">
-              Get randomized {activeTab} from generations 1 to 9. Perfect for challenge runs or theorycrafting.
+              {activeTab === 'abilities' 
+                ? 'Get randomized abilities from generations 1 to 9.' 
+                : 'Get randomized battle-effective items.'} Perfect for challenge runs or theorycrafting.
             </p>
           </motion.div>
 
-          <motion.div 
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="flex flex-col items-center gap-6 max-w-2xl mx-auto px-4"
-          >
-            {/* Filter Mode Switcher */}
-            <div className="flex items-center gap-4">
-              <span className="text-[10px] font-black text-gray-300 uppercase tracking-widest">Filter By:</span>
-              <div className="flex bg-gray-100 p-1 rounded-xl">
-                <button
-                  onClick={() => setFilterMode('individual')}
-                  className={cn(
-                    "px-4 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all",
-                    filterMode === 'individual' ? "bg-white shadow-sm text-red-600" : "text-gray-400 hover:text-gray-600"
-                  )}
-                >
-                  Specific
-                </button>
-                <button
-                  onClick={() => setFilterMode('range')}
-                  className={cn(
-                    "px-4 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all",
-                    filterMode === 'range' ? "bg-white shadow-sm text-red-600" : "text-gray-400 hover:text-gray-600"
-                  )}
-                >
-                  Range
-                </button>
-              </div>
-            </div>
-
-            {filterMode === 'individual' ? (
-              <div className="flex flex-wrap justify-center gap-2">
-                {Array.from({ length: 9 }, (_, i) => i + 1).map((gen) => (
-                  <Button
-                    key={`gen-filter-${gen}`}
-                    variant={selectedGens.includes(gen) ? "default" : "outline"}
-                    size="sm"
-                    onClick={() => toggleGen(gen)}
+          {activeTab === 'abilities' && (
+            <motion.div 
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+              className="flex flex-col items-center gap-6 max-w-2xl mx-auto px-4"
+            >
+              {/* Filter Mode Switcher */}
+              <div className="flex items-center gap-4">
+                <span className="text-[10px] font-black text-gray-300 uppercase tracking-widest">Filter By:</span>
+                <div className="flex bg-gray-100 p-1 rounded-xl">
+                  <button
+                    onClick={() => setFilterMode('individual')}
                     className={cn(
-                      "rounded-full h-8 px-4 text-[10px] font-bold uppercase tracking-widest transition-all",
-                      selectedGens.includes(gen) 
-                        ? "bg-red-500 hover:bg-red-600 text-white border-transparent shadow-md shadow-red-100" 
-                        : "text-gray-400 hover:text-red-500 hover:border-red-200"
+                      "px-4 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all",
+                      filterMode === 'individual' ? "bg-white shadow-sm text-red-600" : "text-gray-400 hover:text-gray-600"
                     )}
                   >
-                    Gen {gen}
-                  </Button>
-                ))}
-              </div>
-            ) : (
-              <div className="flex items-center gap-2 bg-white p-2 rounded-2xl border border-gray-100 shadow-xl shadow-red-500/5">
-                <div className="flex items-center">
-                  <div className="flex flex-col px-4 py-1.5 rounded-xl transition-colors group">
-                    <span className="text-[9px] font-black text-red-500 uppercase tracking-[0.2em] mb-1">Start</span>
-                    <Select 
-                      value={genRange.from.toString()} 
-                      onValueChange={(val) => setGenRange(prev => ({ ...prev, from: parseInt(val) }))}
-                    >
-                      <SelectTrigger className="border-none bg-transparent hover:bg-red-50 h-auto p-0 focus-visible:ring-0 shadow-none font-bold text-gray-900 pr-1 transition-all">
-                        <SelectValue placeholder="Gen 1" />
-                      </SelectTrigger>
-                      <SelectContent className="rounded-2xl border-gray-100 shadow-2xl p-1 overflow-hidden min-w-[120px]">
-                        <div className="px-2 py-1.5 mb-1 text-[8px] font-black uppercase tracking-[0.2em] text-red-500/50">Start Generation</div>
-                        {Array.from({ length: 9 }, (_, i) => i + 1).map(g => (
-                          <SelectItem 
-                            key={`from-${g}`} 
-                            value={g.toString()} 
-                            disabled={g > genRange.to}
-                            className="rounded-xl text-xs font-bold py-2 focus:bg-red-50 focus:text-red-600 transition-colors cursor-pointer data-[selected]:bg-red-500 data-[selected]:text-white"
-                          >
-                            Generation {g}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div className="w-10 flex items-center justify-center">
-                    <div className="w-6 h-[1px] bg-gray-100" />
-                  </div>
-
-                  <div className="flex flex-col px-4 py-1.5 rounded-xl transition-colors group">
-                    <span className="text-[9px] font-black text-red-500 uppercase tracking-[0.2em] mb-1">End</span>
-                    <Select 
-                      value={genRange.to.toString()} 
-                      onValueChange={(val) => setGenRange(prev => ({ ...prev, to: parseInt(val) }))}
-                    >
-                      <SelectTrigger className="border-none bg-transparent hover:bg-red-50 h-auto p-0 focus-visible:ring-0 shadow-none font-bold text-gray-900 pr-1 transition-all">
-                        <SelectValue placeholder="Gen 9" />
-                      </SelectTrigger>
-                      <SelectContent className="rounded-2xl border-gray-100 shadow-2xl p-1 overflow-hidden min-w-[120px]">
-                        <div className="px-2 py-1.5 mb-1 text-[8px] font-black uppercase tracking-[0.2em] text-red-500/50">End Generation</div>
-                        {Array.from({ length: 9 }, (_, i) => i + 1).map(g => (
-                          <SelectItem 
-                            key={`to-${g}`} 
-                            value={g.toString()} 
-                            disabled={g < genRange.from}
-                            className="rounded-xl text-xs font-bold py-2 focus:bg-red-50 focus:text-red-600 transition-colors cursor-pointer data-[selected]:bg-red-500 data-[selected]:text-white"
-                          >
-                            Generation {g}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
+                    Specific
+                  </button>
+                  <button
+                    onClick={() => setFilterMode('range')}
+                    className={cn(
+                      "px-4 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all",
+                      filterMode === 'range' ? "bg-white shadow-sm text-red-600" : "text-gray-400 hover:text-gray-600"
+                    )}
+                  >
+                    Range
+                  </button>
                 </div>
               </div>
-            )}
-          </motion.div>
+
+              {filterMode === 'individual' ? (
+                <div className="flex flex-wrap justify-center gap-2">
+                  {Array.from({ length: 9 }, (_, i) => i + 1).map((gen) => (
+                    <Button
+                      key={`gen-filter-${gen}`}
+                      variant={selectedGens.includes(gen) ? "default" : "outline"}
+                      size="sm"
+                      onClick={() => toggleGen(gen)}
+                      className={cn(
+                        "rounded-full h-8 px-4 text-[10px] font-bold uppercase tracking-widest transition-all",
+                        selectedGens.includes(gen) 
+                          ? "bg-red-500 hover:bg-red-600 text-white border-transparent shadow-md shadow-red-100" 
+                          : "text-gray-400 hover:text-red-500 hover:border-red-200"
+                      )}
+                    >
+                      Gen {gen}
+                    </Button>
+                  ))}
+                </div>
+              ) : (
+                <div className="flex items-center gap-2 bg-white p-2 rounded-2xl border border-gray-100 shadow-xl shadow-red-500/5">
+                  <div className="flex items-center">
+                    <div className="flex flex-col px-4 py-1.5 rounded-xl transition-colors group">
+                      <span className="text-[9px] font-black text-red-500 uppercase tracking-[0.2em] mb-1">Start</span>
+                      <Select 
+                        value={genRange.from.toString()} 
+                        onValueChange={(val) => setGenRange(prev => ({ ...prev, from: parseInt(val) }))}
+                      >
+                        <SelectTrigger className="border-none bg-transparent hover:bg-red-50 h-auto p-0 focus-visible:ring-0 shadow-none font-bold text-gray-900 pr-1 transition-all">
+                          <SelectValue placeholder="Gen 1" />
+                        </SelectTrigger>
+                        <SelectContent className="rounded-2xl border-gray-100 shadow-2xl p-1 overflow-hidden min-w-[120px]">
+                          <div className="px-2 py-1.5 mb-1 text-[8px] font-black uppercase tracking-[0.2em] text-red-500/50">Start Generation</div>
+                          {Array.from({ length: 9 }, (_, i) => i + 1).map(g => (
+                            <SelectItem 
+                              key={`from-${g}`} 
+                              value={g.toString()} 
+                              disabled={g > genRange.to}
+                              className="rounded-xl text-xs font-bold py-2 focus:bg-red-50 focus:text-red-600 transition-colors cursor-pointer data-[selected]:bg-red-500 data-[selected]:text-white"
+                            >
+                              Generation {g}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div className="w-10 flex items-center justify-center">
+                      <div className="w-6 h-[1px] bg-gray-100" />
+                    </div>
+
+                    <div className="flex flex-col px-4 py-1.5 rounded-xl transition-colors group">
+                      <span className="text-[9px] font-black text-red-500 uppercase tracking-[0.2em] mb-1">End</span>
+                      <Select 
+                        value={genRange.to.toString()} 
+                        onValueChange={(val) => setGenRange(prev => ({ ...prev, to: parseInt(val) }))}
+                      >
+                        <SelectTrigger className="border-none bg-transparent hover:bg-red-50 h-auto p-0 focus-visible:ring-0 shadow-none font-bold text-gray-900 pr-1 transition-all">
+                          <SelectValue placeholder="Gen 9" />
+                        </SelectTrigger>
+                        <SelectContent className="rounded-2xl border-gray-100 shadow-2xl p-1 overflow-hidden min-w-[120px]">
+                          <div className="px-2 py-1.5 mb-1 text-[8px] font-black uppercase tracking-[0.2em] text-red-500/50">End Generation</div>
+                          {Array.from({ length: 9 }, (_, i) => i + 1).map(g => (
+                            <SelectItem 
+                              key={`to-${g}`} 
+                              value={g.toString()} 
+                              disabled={g < genRange.from}
+                              className="rounded-xl text-xs font-bold py-2 focus:bg-red-50 focus:text-red-600 transition-colors cursor-pointer data-[selected]:bg-red-500 data-[selected]:text-white"
+                            >
+                              Generation {g}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </motion.div>
+          )}
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
             <div className="relative w-full sm:w-32">
