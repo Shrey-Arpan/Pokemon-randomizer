@@ -72,7 +72,7 @@ export default function App() {
       try {
         setLoadingInitial(true);
         
-        // Fetch abilities by generation (Items are not in the generation endpoint, so we fetch them all)
+        // Fetch abilities by generation
         const genPromises = Array.from({ length: 9 }, (_, i) => i + 1).map(async (genId) => {
           const response = await fetch(`${POKE_API_BASE}/generation/${genId}`);
           const data = await response.json();
@@ -82,19 +82,52 @@ export default function App() {
           };
         });
 
-        // Fetch all items summary
-        const itemsResponse = await fetch(`${POKE_API_BASE}/item?limit=2100`);
-        const itemsData = await itemsResponse.json();
-        const totalItems = itemsData.results as ItemSummary[];
+        // Fetch battle-relevant items by specific categories to optimize results
+        const battleCategories = [
+          'held-items', 'choice', 'stat-boosts', 'battle-items', 
+          'berries', 'medicine', 'type-enhancement', 'plates',
+          'jewels', 'bad-held-items'
+        ];
 
-        const results = await Promise.all(genPromises);
+        const itemPromises = battleCategories.map(async (catName) => {
+          try {
+            const res = await fetch(`${POKE_API_BASE}/item-category/${catName}`);
+            if (!res.ok) return [];
+            const data = await res.json();
+            return data.items as ItemSummary[];
+          } catch {
+            return [];
+          }
+        });
+
+        const [genResults, itemResults] = await Promise.all([
+          Promise.all(genPromises),
+          Promise.all(itemPromises)
+        ]);
+
         const absMapping: Record<number, AbilitySummary[]> = {};
         let totalAbs: AbilitySummary[] = [];
 
-        results.forEach(({ genId, abilities }) => {
+        genResults.forEach(({ genId, abilities }) => {
           absMapping[genId] = abilities;
           totalAbs = [...totalAbs, ...abilities];
         });
+
+        // Flatten and unique-ify the item results, filtering out unwanted items
+        const itemPool = itemResults.flat();
+        const skipKeywords = ['dynamax', 'gigantamax', 'max-soup', 'max-honey', 'max-mushrooms', 'wishing-piece', 'dire-hit', 'guard-spec'];
+        
+        const uniqueItemsMap = new Map();
+        itemPool.forEach(item => {
+          const name = item.name.toLowerCase();
+          const isXItem = name.startsWith('x-') && name.length > 2; // Avoid single 'x'
+          const containsSkipKeyword = skipKeywords.some(k => name.includes(k));
+          
+          if (!isXItem && !containsSkipKeyword) {
+            uniqueItemsMap.set(item.name, item);
+          }
+        });
+        const totalItems = Array.from(uniqueItemsMap.values());
 
         setAbilitiesByGen(absMapping);
         setAllAbilities(totalAbs);
@@ -105,6 +138,7 @@ export default function App() {
         setLoadingInitial(false);
       }
     };
+
     fetchPokéData();
   }, []);
 
